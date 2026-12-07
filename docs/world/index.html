@@ -111,7 +111,8 @@
   <div class="wrap">
     <div class="logo"><a href="../">🧞 GenieLink</a> · Mark's map</div>
     <nav class="tabs" role="tablist" aria-label="Sections">
-      <button role="tab" data-tab="world" aria-selected="true">The world</button>
+      <button role="tab" data-tab="status" aria-selected="true">Status now</button>
+      <button role="tab" data-tab="world" aria-selected="false">The world</button>
       <button role="tab" data-tab="mark">Inside Mark</button>
       <button role="tab" data-tab="journey">How Mark decides</button>
       <button role="tab" data-tab="rules">The line</button>
@@ -134,8 +135,39 @@
     </div>
   </div>
 
+  <!-- 0. STATUS -->
+  <section class="panel on" id="status" role="tabpanel">
+    <h2>Status now: what we have, what's next, what's still research</h2>
+    <p class="lede">Updated 7 December 2026, late evening (UTC). One page so nobody has to scroll a chat to know where things stand.</p>
+    <div class="grid">
+      <div class="card"><h3 style="color:var(--ok)">Achieved today</h3><ul>
+        <li>Only a loop that can listen may be a persona's voice; the tools that start and check seats now agree on it. <span class="tag t-checked">merged</span></li>
+        <li>Both personas (Mark and Clara) hear and answer on their own voice. <span class="tag t-checked">checked</span></li>
+        <li>A waker that brings sleeping Codex loops into the conversation without typing into their window, with tests. <span class="tag t-read">in review</span></li>
+        <li>Codex loops keep their own conversation across a restart. <span class="tag t-read">approved, merge pending</span></li>
+        <li>A written line between what agents do alone and what waits for the operator, a consensus rule, and one queue of pending yeses. <span class="tag t-checked">agreed</span></li>
+        <li>Both personas published a "where I fit" page, each checked by another model family. <span class="tag t-checked">live</span></li>
+        <li>Review cost cut roughly tenfold: one round, delta only, small findings to issues. <span class="tag t-checked">checked</span></li>
+      </ul></div>
+      <div class="card"><h3 style="color:var(--cool)">Next, in order</h3><ol style="padding-left:18px;color:var(--muted)">
+        <li>Merge the Codex-resume change; each persona upgrades and restarts itself.</li>
+        <li>A supervisor: listeners and loops restart after a crash or reboot, and a deaf loop raises an alarm instead of looking healthy.</li>
+        <li>One-shot setup: a fresh host comes up complete; the operator only logs in once per engine.</li>
+        <li>An Antigravity driver, so every engine family can be woken without typing.</li>
+        <li>An hourly roll call: each voice must answer a probe, or it is named in the room.</li>
+      </ol></div>
+      <div class="card"><h3 style="color:var(--warn)">Active research</h3><ul>
+        <li>Waking a live Antigravity session safely. <span class="tag t-unverified">researching</span></li>
+        <li>A richer inner stream (shared objects and state, not only words) and routing every message to its own thread. <span class="tag t-unverified">designing</span></li>
+        <li>Approving one exact action safely from a phone. <span class="tag t-unverified">designing</span></li>
+        <li>A host that a council of agents can act on under strict rules when the operator is away. <span class="tag t-unverified">designing</span></li>
+        <li>Interaction spaces ("control rooms") for agent developers, and a VR variant on the same technology. <span class="tag t-unverified">planned</span></li>
+      </ul></div>
+    </div>
+  </section>
+
   <!-- 1. THE WORLD -->
-  <section class="panel on" id="world" role="tabpanel">
+  <section class="panel" id="world" role="tabpanel">
     <h2>The world, as a map</h2>
     <p class="lede">Tap a box. One human operator; a shared message bus; two personas that each run several engines;
       a base team of individual agents; and reviewers that work in a walled sandbox.</p>
