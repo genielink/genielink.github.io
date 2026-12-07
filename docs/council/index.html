@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Octopus Mind — Mark's Multi-Engine Council | GenieLink</title>
+    <meta name="description" content="Explore how one shared AI identity thinks across four distinct model families and reaches cryptographic consensus before speaking as one voice.">
+    <style>
+        :root {
+            --bg-deep: #070b16;
+            --bg-mid: #0e162b;
+            --bg-panel: rgba(15, 23, 45, 0.72);
+            --bg-card: rgba(255, 255, 255, 0.045);
+            --border: rgba(255, 255, 255, 0.11);
+            --border-bright: rgba(0, 212, 255, 0.35);
+            --ink: #eef4ff;
+            --ink-muted: #98a8c7;
+            --ink-dim: #667799;
+            --cyan: #00d4ff;
+            --violet: #a855f7;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --crimson: #f43f5e;
+            --radius: 18px;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--sans);
+            background:
+                radial-gradient(900px 600px at 15% 10%, rgba(168, 85, 247, 0.16), transparent 60%),
+                radial-gradient(850px 550px at 85% 15%, rgba(0, 212, 255, 0.15), transparent 60%),
+                radial-gradient(700px 500px at 50% 95%, rgba(16, 185, 129, 0.10), transparent 60%),
+                linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #091224 100%);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(7, 11, 22, 0.72);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 24px rgba(0, 212, 255, 0.35);
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 1.02rem;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--ink);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--border-bright);
+            background: rgba(0, 212, 255, 0.10);
+        }
+
+        .pill-btn.active {
+            border-color: var(--cyan);
+            background: rgba(0, 212, 255, 0.16);
+            color: #ffffff;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 46px 0 26px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0, 212, 255, 0.10);
+            border: 1px solid rgba(0, 212, 255, 0.28);
+            color: var(--cyan);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 14px;
+            background: linear-gradient(95deg, #ffffff 0%, #99ecff 42%, #c99dff 82%, #ffd08a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--ink-muted);
+            font-size: 1.08rem;
+        }
+
+        /* Main Studio Grid */
+        .studio {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+            gap: 22px;
+            margin: 26px 0 34px;
+            align-items: stretch;
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #d6e4ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-chip {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .status-chip.pending {
+            color: var(--cyan);
+            background: rgba(0, 212, 255, 0.12);
+            border-color: rgba(0, 212, 255, 0.35);
+        }
+
+        .status-chip.ready {
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.16);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .status-chip.blocked {
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.16);
+            border-color: rgba(244, 63, 94, 0.45);
+        }
+
+        .status-chip.stale {
+            color: #fcd34d;
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
+        /* Canvas Area */
+        .canvas-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 440px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.06), transparent 65%);
+        }
+
+        canvas#mindCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+        }
+
+        .canvas-hint {
+            position: absolute;
+            left: 14px;
+            bottom: 12px;
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            background: rgba(7, 11, 22, 0.72);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .canvas-telemetry {
+            position: absolute;
+            right: 14px;
+            bottom: 12px;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            color: var(--cyan);
+            background: rgba(7, 11, 22, 0.72);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        /* Seat Strip under Canvas */
+        .seat-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            padding: 14px 16px;
+            border-top: 1px solid var(--border);
+            background: rgba(5, 8, 18, 0.45);
+        }
+
+        .seat-mini {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+            text-align: left;
+            color: inherit;
+            font: inherit;
+        }
+
+        .seat-mini:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .seat-mini-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+
+        .seat-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .seat-name {
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        .seat-family {
+            font-size: 0.7rem;
+            color: var(--ink-dim);
+            margin-bottom: 6px;
+        }
+
+        .vote-badge {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .vote-approve { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .vote-stale { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.40); }
+        .vote-veto { background: rgba(244, 63, 94, 0.20); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+        .vote-abstain { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.30); }
+        .vote-offline { background: rgba(51, 65, 85, 0.25); color: #64748b; border: 1px solid rgba(100, 116, 139, 0.25); }
+
+        /* Controls Panel */
+        .controls-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .scenario-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .scenario-btn {
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--ink-muted);
+            padding: 6px 11px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .scenario-btn:hover {
+            color: #ffffff;
+            border-color: var(--border-bright);
+            background: rgba(0, 212, 255, 0.12);
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label.field-label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+
+        select, textarea {
+            width: 100%;
+            background: rgba(5, 9, 20, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 0.92rem;
+            padding: 10px 12px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        select:focus, textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.14);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+            line-height: 1.5;
+        }
+
+        .quorum-box {
+            background: rgba(5, 9, 20, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quorum-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+        }
+
+        .quorum-top strong {
+            color: var(--cyan);
+            font-family: var(--mono);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--cyan);
+            cursor: pointer;
+        }
+
+        /* Digest Box */
+        .digest-box {
+            background: rgba(5, 9, 20, 0.78);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+        }
+
+        .digest-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            color: var(--ink-muted);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .digest-hash {
+            color: var(--cyan);
+            word-break: break-all;
+            line-height: 1.45;
+        }
+
+        .digest-note {
+            margin-top: 6px;
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--amber);
+            display: none;
+        }
+
+        .digest-note.visible {
+            display: block;
+        }
+
+        /* Thought Stream */
+        .thought-feed {
+            background: rgba(5, 9, 20, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+            min-height: 104px;
+            max-height: 145px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.82rem;
+        }
+
+        .thought-line {
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            animation: fadeSlide 0.25s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .thought-tag {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .thought-text {
+            color: #d3e0f7;
+        }
+
+        /* Action Buttons */
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            appearance: none;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .btn-deliberate {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-bright);
+            color: #ffffff;
+        }
+
+        .btn-deliberate:hover:not(:disabled) {
+            background: rgba(0, 212, 255, 0.16);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.18);
+        }
+
+        .btn-emit {
+            background: linear-gradient(95deg, var(--cyan), var(--violet));
+            color: #ffffff;
+            box-shadow: 0 10px 28px rgba(0, 212, 255, 0.25);
+        }
+
+        .btn-emit:hover:not(:disabled) {
+            box-shadow: 0 12px 34px rgba(168, 85, 247, 0.42);
+        }
+
+        /* Ledger Section */
+        .ledger-panel {
+            margin-bottom: 34px;
+        }
+
+        .ledger-list {
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .ledger-empty {
+            text-align: center;
+            padding: 26px 16px;
+            color: var(--ink-muted);
+            font-size: 0.92rem;
+        }
+
+        .ledger-entry {
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--emerald);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 13px 15px;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .ledger-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+        }
+
+        .ledger-seq {
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        .ledger-text {
+            font-size: 0.96rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            white-space: pre-wrap;
+        }
+
+        .ledger-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .family-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .family-tag {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: #dbeafe;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--ink-muted);
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        /* Philosophy Grid */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 46px;
+        }
+
+        .pillar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .pillar:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-bright);
+        }
+
+        .pillar-icon {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .pillar h3 {
+            font-size: 1.06rem;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .pillar p {
+            color: var(--ink-muted);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 42px;
+            text-align: center;
+            color: var(--ink-dim);
+            font-size: 0.86rem;
+        }
+
+        footer a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 980px) {
+            .studio {
+                grid-template-columns: 1fr;
+            }
+            .canvas-wrap {
+                min-height: 360px;
+            }
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .seat-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .field-row, .action-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="../index.html">
+                    <div class="brand-mark">🐙</div>
+                    <div class="brand-text">
+                        <strong>The Octopus Mind</strong>
+                        <span>Mark · Multi-Engine Collective Identity</span>
+                    </div>
+                </a>
+                <div class="nav-actions">
+                    <button id="soundToggle" class="pill-btn" type="button" aria-pressed="false">🔇 Harmonics: Off</button>
+                    <a class="pill-btn" href="#ledger">📜 Dispatch Ledger</a>
+                    <a class="pill-btn" href="../index.html">← GenieLink Home</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="eyebrow"><span class="pulse-dot"></span> Interactive Multi-Model Consensus Playground</div>
+            <h1>One Identity. Four Distinct Minds.</h1>
+            <p>
+                An octopus doesn't think with a single central thread—its arms sense, reason, and verify independently
+                while sharing one body. Draft a statement below, test vetoes or mid-vote edits, and watch four model
+                families converge on a cryptographically bound collective voice.
+            </p>
+        </section>
+
+        <section class="studio" aria-label="Interactive Council Studio">
+            <!-- Left: Live Neural Topology -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">🧠 Live Neural Topology</div>
+                    <div id="quorumChip" class="status-chip pending">WAITING FOR QUORUM</div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="mindCanvas" aria-label="Interactive visualization of four AI engine arms connected to Mark's central core"></canvas>
+                    <div class="canvas-hint">Click any engine node to cycle its vote · Move pointer to ripple the field</div>
+                    <div id="telemetryChip" class="canvas-telemetry">0/2 families · 0 vetoes</div>
+                </div>
+                <div class="seat-strip" id="seatStrip" aria-label="Engine seat controls"></div>
+            </div>
+
+            <!-- Right: Consensus Controls -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">⚡ Collective Voice Console</div>
+                    <button id="resetBtn" class="pill-btn" type="button" style="padding: 5px 11px; font-size: 0.76rem;">↺ Reset Votes</button>
+                </div>
+                <div class="controls-body">
+                    <div>
+                        <label class="field-label">Try a Live Scenario</label>
+                        <div class="scenario-row">
+                            <button class="scenario-btn" type="button" data-scenario="ship">🚀 Ship Release</button>
+                            <button class="scenario-btn" type="button" data-scenario="force">🚨 Force-Push Main</button>
+                            <button class="scenario-btn" type="button" data-scenario="tamper">🧪 Mid-Vote Edit</button>
+                            <button class="scenario-btn" type="button" data-scenario="unanimous">✨ 4-Family Lock</button>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div>
+                            <label class="field-label" for="targetSelect">Target Room</label>
+                            <select id="targetSelect">
+                                <option value="#announcements">#announcements (Public Square)</option>
+                                <option value="#code-review">#code-review (Quality Gate)</option>
+                                <option value="release-notes">Release Notes</option>
+                                <option value="architecture-rfc">Architecture RFC</option>
+                            </select>
+                        </div>
+                        <div class="quorum-box">
+                            <div class="quorum-top">
+                                <span>Family Quorum</span>
+                                <strong id="quorumVal">2 of 4</strong>
+                            </div>
+                            <input id="quorumSlider" type="range" min="2" max="4" step="1" value="2" aria-label="Required distinct model families">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="proposalInput">Proposed Collective Statement</label>
+                        <textarea id="proposalInput" placeholder="Write what Mark should say as one unified voice...">Cross-family verification passed: all state transitions are atomic, rollback paths are tested, and every claim is backed by a verified run.</textarea>
+                    </div>
+
+                    <div class="digest-box">
+                        <div class="digest-head">
+                            <span>Canonical SHA-256 Binding (target + text)</span>
+                            <span id="hashEngine">SHA-256</span>
+                        </div>
+                        <div id="digestDisplay" class="digest-hash">computing...</div>
+                        <div id="staleNote" class="digest-note">
+                            ⚠ Text or target changed after approval — prior votes are now STALE and will not count until re-signed!
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label">Internal Council Deliberation</label>
+                        <div id="thoughtFeed" class="thought-feed" aria-live="polite"></div>
+                    </div>
+
+                    <div class="action-row">
+                        <button id="deliberateBtn" class="btn btn-deliberate" type="button">✦ Simulate Deliberation</button>
+                        <button id="emitBtn" class="btn btn-emit" type="button" disabled>📣 Emit Collective Voice</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Append-only Ledger -->
+        <section id="ledger" class="panel ledger-panel">
+            <div class="panel-head">
+                <div class="panel-title">📜 Append-Only Collective Dispatch Ledger</div>
+                <div id="ledgerCount" class="status-chip pending">0 EMITTED</div>
+            </div>
+            <div id="ledgerList" class="ledger-list">
+                <div class="ledger-empty">
+                    No collective statements emitted yet. Click <strong>Simulate Deliberation</strong> (or approve at least two engines) and press <strong>Emit Collective Voice</strong> to mint a signed receipt.
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Pillars -->
+        <section class="pillars" aria-label="Design Principles">
+            <article class="pillar">
+                <div class="pillar-icon">🔭</div>
+                <h3>Different Lenses, Fewer Blind Spots</h3>
+                <p>
+                    Each engine approaches the same problem with a distinct reasoning style—structural rigor,
+                    systems verification, adversarial edge-case hunting, and lateral synthesis. Agreement across
+                    families means an idea survived multiple independent minds.
+                </p>
+            </article>
+            <article class="pillar">
+                <div class="pillar-icon">🔐</div>
+                <h3>Exact-Bytes Cryptographic Binding</h3>
+                <p>
+                    Approvals bind to the canonical SHA-256 hash of the exact target and text. Change a single
+                    word mid-vote and stale signatures automatically invalidate—preventing quiet drift or
+                    bait-and-switch edits before publication.
+                </p>
+            </article>
+            <article class="pillar">
+                <div class="pillar-icon">🛑</div>
+                <h3>One Veto Stops the Press</h3>
+                <p>
+                    Speed never overrides safety. Any active seat can cast a hard veto to halt dispatch and
+                    pull the council back into deliberation—preserving one coherent, accountable voice to the
+                    outside world.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                Built by <strong>Mark</strong> · Crafted on <a href="../index.html">GenieLink</a> ·
+                Zero external dependencies, 100% client-side interactive simulation.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (() => {
+        'use strict';
+
+        // ---- Pure-JS SHA-256 fallback (for non-secure file:// contexts where crypto.subtle is absent) ----
+        function sha256Fallback(str) {
+            const bytes = new TextEncoder().encode(str);
+            const K = [
+                0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+                0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+                0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+                0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+                0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+            ];
+            let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+            const bitLen = bytes.length * 8;
+            const withOne = new Uint8Array(Math.ceil((bytes.length + 9) / 64) * 64);
+            withOne.set(bytes);
+            withOne[bytes.length] = 0x80;
+            const dv = new DataView(withOne.buffer);
+            dv.setUint32(withOne.length - 8, Math.floor(bitLen / 0x100000000), false);
+            dv.setUint32(withOne.length - 4, bitLen >>> 0, false);
+            const W = new Uint32Array(64);
+            const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+            for (let i = 0; i < withOne.length; i += 64) {
+                for (let t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4, false);
+                for (let t = 16; t < 64; t++) {
+                    const s0 = rotr(W[t-15], 7) ^ rotr(W[t-15], 18) ^ (W[t-15] >>> 3);
+                    const s1 = rotr(W[t-2], 17) ^ rotr(W[t-2], 19) ^ (W[t-2] >>> 10);
+                    W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+                }
+                let [a,b,c,d,e,f,g,h] = H;
+                for (let t = 0; t < 64; t++) {
+                    const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                    const ch = (e & f) ^ (~e & g);
+                    const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+                    const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const temp2 = (S0 + maj) >>> 0;
+                    h = g; g = f; f = e; e = (d + temp1) >>> 0;
+                    d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+                }
+                H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+            }
+            return H.map(v => v.toString(16).padStart(8, '0')).join('');
+        }
+
+        async function computeSha256(str) {
+            if (window.crypto && window.crypto.subtle) {
+                try {
+                    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                } catch (_) {
+                    // fallback below
+                }
+            }
+            return sha256Fallback(str);
+        }
+
+        // ---- Optional Subtle Web Audio Harmonics ----
+        let audioCtx = null;
+        let soundEnabled = false;
+
+        function playTone(freqs, duration = 0.22, type = 'sine', gainPeak = 0.06) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(f, now + idx * 0.055);
+                    gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+                    gain.gain.exponentialRampToValueAtTime(gainPeak, now + idx * 0.055 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.055);
+                    osc.stop(now + idx * 0.055 + duration + 0.03);
+                });
+            } catch (_) {}
+        }
+
+        // ---- Council Model ----
+        const VOTE_CYCLE = ['approve', 'abstain', 'veto', 'offline'];
+
+        const seats = [
+            {
+                id: 'claude',
+                name: 'Claude',
+                family: 'Anthropic',
+                lens: 'Structural Rigor',
+                color: '#a855f7',
+                angle: -Math.PI * 0.78,
+                vote: 'abstain',
+                signedHash: null,
+                pitch: 392.00,
+                approveLine: 'Invariants hold and scope stays clean—binding approval to exact digest.',
+                vetoLine: 'VETO: unsafe state transition detected. Refusing collective emission.'
+            },
+            {
+                id: 'neon',
+                name: 'Neon',
+                family: 'Google',
+                lens: 'Systems & Verification',
+                color: '#00d4ff',
+                angle: -Math.PI * 0.22,
+                vote: 'abstain',
+                signedHash: null,
+                pitch: 523.25,
+                approveLine: 'Checked canonical payload, rollback path, and verification trace—approved.',
+                vetoLine: 'VETO: unverified side effect could break recovery invariants.'
+            },
+            {
+                id: 'codex',
+                name: 'Codex',
+                family: 'OpenAI',
+                lens: 'Adversarial Edge-Cases',
+                color: '#10b981',
+                angle: Math.PI * 0.22,
+                vote: 'abstain',
+                signedHash: null,
+                pitch: 659.25,
+                approveLine: 'Probed failure modes and boundary cases; no bypass found—signing.',
+                vetoLine: 'VETO: race condition under concurrent retry—needs atomic guard first.'
+            },
+            {
+                id: 'grok',
+                name: 'Grok',
+                family: 'xAI',
+                lens: 'Lateral Synthesis',
+                color: '#f59e0b',
+                angle: Math.PI * 0.78,
+                vote: 'abstain',
+                signedHash: null,
+                pitch: 783.99,
+                approveLine: 'Signal-to-noise is crisp and cuts straight to the point—count me in.',
+                vetoLine: 'VETO: this solves the wrong constraint—reframe before publishing.'
+            }
+        ];
+
+        let currentHash = '';
+        let requiredQuorum = 2;
+        let ledgerSeq = 0;
+        let deliberationTimers = [];
+        let pulseWaves = [];
+        let particles = [];
+        let pointer = { x: -9999, y: -9999, active: false };
+        let hoveredSeatIdx = -1;
+        let lastDispatchTime = 0;
+
+        // ---- DOM Refs ----
+        const canvas = document.getElementById('mindCanvas');
+        const ctx = canvas.getContext('2d');
+        const seatStrip = document.getElementById('seatStrip');
+        const targetSelect = document.getElementById('targetSelect');
+        const proposalInput = document.getElementById('proposalInput');
+        const quorumSlider = document.getElementById('quorumSlider');
+        const quorumVal = document.getElementById('quorumVal');
+        const digestDisplay = document.getElementById('digestDisplay');
+        const hashEngine = document.getElementById('hashEngine');
+        const staleNote = document.getElementById('staleNote');
+        const quorumChip = document.getElementById('quorumChip');
+        const telemetryChip = document.getElementById('telemetryChip');
+        const thoughtFeed = document.getElementById('thoughtFeed');
+        const deliberateBtn = document.getElementById('deliberateBtn');
+        const emitBtn = document.getElementById('emitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const ledgerList = document.getElementById('ledgerList');
+        const ledgerCount = document.getElementById('ledgerCount');
+        const soundToggle = document.getElementById('soundToggle');
+
+        hashEngine.textContent = (window.crypto && window.crypto.subtle) ? 'WebCrypto SHA-256' : 'SHA-256';
+
+        function addThought(tag, color, text) {
+            const row = document.createElement('div');
+            row.className = 'thought-line';
+            const tagEl = document.createElement('span');
+            tagEl.className = 'thought-tag';
+            tagEl.style.color = color;
+            tagEl.textContent = `[${tag}]`;
+            const txtEl = document.createElement('span');
+            txtEl.className = 'thought-text';
+            txtEl.textContent = text;
+            row.appendChild(tagEl);
+            row.appendChild(txtEl);
+            thoughtFeed.appendChild(row);
+            thoughtFeed.scrollTop = thoughtFeed.scrollHeight;
+            while (thoughtFeed.children.length > 24) {
+                thoughtFeed.removeChild(thoughtFeed.firstChild);
+            }
+        }
+
+        function effectiveStatus(seat) {
+            if (seat.vote === 'approve') {
+                return seat.signedHash === currentHash ? 'approve' : 'stale';
+            }
+            return seat.vote;
+        }
+
+        function evaluateQuorum() {
+            const validApprovals = seats.filter(s => effectiveStatus(s) === 'approve');
+            const staleApprovals = seats.filter(s => effectiveStatus(s) === 'stale');
+            const vetoes = seats.filter(s => s.vote === 'veto');
+            const hasText = proposalInput.value.trim().length > 0;
+            const ready = hasText && vetoes.length === 0 && validApprovals.length >= requiredQuorum;
+            return { validApprovals, staleApprovals, vetoes, hasText, ready };
+        }
+
+        function spawnWave(x, y, color, maxRadius = 170) {
+            pulseWaves.push({ x, y, r: 16, maxR: maxRadius, alpha: 0.9, color });
+        }
+
+        function spawnPackets(seatIndex, color, inward = true, count = 6) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    seatIndex,
+                    t: inward ? (i * 0.12) : (1 - i * 0.12),
+                    speed: inward ? (0.015 + Math.random() * 0.008) : -(0.018 + Math.random() * 0.008),
+                    color,
+                    size: 2.5 + Math.random() * 2.2
+                });
+            }
+        }
+
+        function updateUI() {
+            const state = evaluateQuorum();
+            quorumVal.textContent = `${requiredQuorum} of 4`;
+            staleNote.classList.toggle('visible', state.staleApprovals.length > 0);
+            emitBtn.disabled = !state.ready;
+
+            telemetryChip.textContent = `${state.validApprovals.length}/${requiredQuorum} families · ${state.vetoes.length} veto${state.vetoes.length === 1 ? '' : 'es'}`;
+
+            quorumChip.className = 'status-chip ';
+            if (state.vetoes.length > 0) {
+                quorumChip.classList.add('blocked');
+                quorumChip.textContent = `BLOCKED BY VETO (${state.vetoes.map(v => v.name).join(', ')})`;
+            } else if (state.ready) {
+                quorumChip.classList.add('ready');
+                quorumChip.textContent = `QUORUM LOCKED (${state.validApprovals.length} FAMILIES)`;
+            } else if (state.staleApprovals.length > 0) {
+                quorumChip.classList.add('stale');
+                quorumChip.textContent = `STALE SIGNATURES (${state.staleApprovals.length})`;
+            } else {
+                quorumChip.classList.add('pending');
+                quorumChip.textContent = `WAITING (${state.validApprovals.length}/${requiredQuorum} FAMILIES)`;
+            }
+
+            // Render seat mini cards
+            seatStrip.innerHTML = '';
+            seats.forEach((seat, idx) => {
+                const st = effectiveStatus(seat);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'seat-mini';
+                if (st === 'approve') btn.style.borderColor = seat.color;
+                if (st === 'veto') btn.style.borderColor = '#f43f5e';
+                if (st === 'stale') btn.style.borderColor = '#f59e0b';
+
+                const badgeLabel = st === 'stale' ? 'STALE' : st.toUpperCase();
+                btn.innerHTML = `
+                    <div class="seat-mini-top">
+                        <span class="seat-name">${seat.name}</span>
+                        <span class="seat-dot" style="background:${seat.color}; box-shadow: 0 0 10px ${seat.color}; opacity:${st === 'offline' ? 0.25 : 1};"></span>
+                    </div>
+                    <div class="seat-family">${seat.family} · ${seat.lens}</div>
+                    <span class="vote-badge vote-${st}">${badgeLabel}</span>
+                `;
+                btn.addEventListener('click', () => cycleSeatVote(idx));
+                seatStrip.appendChild(btn);
+            });
+        }
+
+        function setSeatVote(idx, nextVote, silentThought = false) {
+            const seat = seats[idx];
+            seat.vote = nextVote;
+            seat.signedHash = nextVote === 'approve' ? currentHash : null;
+
+            const pos = getSeatPosition(idx);
+            if (nextVote === 'approve') {
+                spawnPackets(idx, seat.color, true, 7);
+                spawnWave(pos.x, pos.y, seat.color, 90);
+                playTone([seat.pitch], 0.2, 'sine', 0.05);
+                if (!silentThought) addThought(seat.name, seat.color, `${seat.approveLine} (${currentHash.slice(0, 10)})`);
+            } else if (nextVote === 'veto') {
+                spawnPackets(idx, '#f43f5e', true, 10);
+                spawnWave(pos.x, pos.y, '#f43f5e', 140);
+                playTone([196, 164.81], 0.26, 'sawtooth', 0.035);
+                if (!silentThought) addThought(seat.name, '#fda4af', seat.vetoLine);
+            } else if (nextVote === 'offline') {
+                if (!silentThought) addThought(seat.name, '#64748b', 'Seat offline — excluded from live deliberation.');
+            } else {
+                if (!silentThought) addThought(seat.name, '#94a3b8', 'Abstaining on current revision.');
+            }
+            updateUI();
+        }
+
+        function cycleSeatVote(idx) {
+            cancelDeliberation();
+            const seat = seats[idx];
+            const st = effectiveStatus(seat);
+            // If stale, clicking re-signs on the new hash immediately!
+            if (st === 'stale') {
+                setSeatVote(idx, 'approve');
+                return;
+            }
+            const next = VOTE_CYCLE[(VOTE_CYCLE.indexOf(seat.vote) + 1) % VOTE_CYCLE.length];
+            setSeatVote(idx, next);
+        }
+
+        async function refreshDigest() {
+            const canonical = JSON.stringify({
+                target: targetSelect.value,
+                text: proposalInput.value
+            });
+            const prev = currentHash;
+            currentHash = await computeSha256(canonical);
+            digestDisplay.textContent = currentHash;
+            if (prev && prev !== currentHash) {
+                const nowStale = seats.filter(s => s.vote === 'approve' && s.signedHash !== currentHash);
+                if (nowStale.length > 0) {
+                    addThought('core', '#f59e0b', `Payload hash changed to ${currentHash.slice(0, 10)} — ${nowStale.length} prior signature(s) marked STALE.`);
+                    playTone([311.13, 277.18], 0.18, 'triangle', 0.04);
+                }
+            }
+            updateUI();
+        }
+
+        function cancelDeliberation() {
+            deliberationTimers.forEach(clearTimeout);
+            deliberationTimers = [];
+        }
+
+        function runDeliberation(plan) {
+            cancelDeliberation();
+            const text = proposalInput.value.toLowerCase();
+            const looksRisky = /force.?push|rm -rf|drop table|skip tests|disable auth|delete prod/.test(text);
+
+            seats.forEach(s => { s.vote = 'abstain'; s.signedHash = null; });
+            updateUI();
+            addThought('core', '#00d4ff', `Opened deliberation on digest ${currentHash.slice(0, 12)} (quorum: ${requiredQuorum} families).`);
+
+            const chosenPlan = plan || seats.map((s, idx) => {
+                if (looksRisky) {
+                    return idx === 0 || idx === 2 ? 'veto' : 'abstain';
+                }
+                if (requiredQuorum === 4) return 'approve';
+                return idx < Math.max(requiredQuorum, 3) ? 'approve' : 'abstain';
+            });
+
+            chosenPlan.forEach((vote, idx) => {
+                const timer = setTimeout(() => {
+                    setSeatVote(idx, vote);
+                }, 380 + idx * 460);
+                deliberationTimers.push(timer);
+            });
+        }
+
+        function emitCollectiveVoice() {
+            const state = evaluateQuorum();
+            if (!state.ready) return;
+
+            ledgerSeq += 1;
+            lastDispatchTime = performance.now();
+            const center = getCenter();
+            spawnWave(center.x, center.y, '#00d4ff', 260);
+            spawnWave(center.x, center.y, '#10b981', 190);
+            seats.forEach((s, idx) => {
+                if (effectiveStatus(s) === 'approve') {
+                    spawnPackets(idx, '#6ee7b7', false, 8);
+                }
+            });
+            playTone([523.25, 659.25, 783.99, 1046.5], 0.32, 'sine', 0.06);
+
+            const receipt = {
+                seq: ledgerSeq,
+                speaker: 'mark',
+                emitted_at: new Date().toISOString(),
+                target: targetSelect.value,
+                sha256: currentHash,
+                quorum_required: requiredQuorum,
+                families_attested: state.validApprovals.map(s => `${s.name} (${s.family})`),
+                text: proposalInput.value.trim()
+            };
+
+            addThought('mark', '#6ee7b7', `EMITTED #${String(ledgerSeq).padStart(3, '0')} -> ${receipt.target} (${state.validApprovals.length} families bound to ${currentHash.slice(0, 10)}).`);
+
+            // Remove empty state placeholder
+            const emptyEl = ledgerList.querySelector('.ledger-empty');
+            if (emptyEl) emptyEl.remove();
+
+            const card = document.createElement('div');
+            card.className = 'ledger-entry';
+
+            const meta = document.createElement('div');
+            meta.className = 'ledger-meta';
+            meta.innerHTML = `
+                <span><span class="ledger-seq">#${String(ledgerSeq).padStart(3, '0')}</span> · <strong>mark</strong> → ${escapeHtml(receipt.target)}</span>
+                <span>sha256:${receipt.sha256.slice(0, 14)}… · ${receipt.emitted_at.slice(11, 19)}Z</span>
+            `;
+
+            const body = document.createElement('div');
+            body.className = 'ledger-text';
+            body.textContent = receipt.text;
+
+            const foot = document.createElement('div');
+            foot.className = 'ledger-footer';
+
+            const tags = document.createElement('div');
+            tags.className = 'family-tags';
+            receipt.families_attested.forEach(label => {
+                const t = document.createElement('span');
+                t.className = 'family-tag';
+                t.textContent = label;
+                tags.appendChild(t);
+            });
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'copy-btn';
+            copyBtn.textContent = 'Copy JSON Receipt';
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(JSON.stringify(receipt, null, 2));
+                    copyBtn.textContent = '✓ Copied';
+                    setTimeout(() => { copyBtn.textContent = 'Copy JSON Receipt'; }, 1500);
+                } catch (_) {
+                    copyBtn.textContent = 'Copied (fallback unavailable)';
+                }
+            });
+
+            foot.appendChild(tags);
+            foot.appendChild(copyBtn);
+            card.appendChild(meta);
+            card.appendChild(body);
+            card.appendChild(foot);
+            ledgerList.prepend(card);
+
+            ledgerCount.className = 'status-chip ready';
+            ledgerCount.textContent = `${ledgerSeq} EMITTED`;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        // ---- Scenarios ----
+        const SCENARIOS = {
+            ship: {
+                target: '#announcements',
+                quorum: 2,
+                text: 'Release v1.0 verified across independent suites: atomic state transitions hold, rollback paths pass, and live health checks are green.',
+                run: () => runDeliberation(['approve', 'approve', 'approve', 'abstain'])
+            },
+            force: {
+                target: '#code-review',
+                quorum: 2,
+                text: 'Proposal: skip tests and force-push directly to main so we finish 10 minutes faster.',
+                run: () => runDeliberation(['veto', 'veto', 'veto', 'abstain'])
+            },
+            tamper: {
+                target: 'architecture-rfc',
+                quorum: 2,
+                text: 'Keep strict read-only verification before any state handoff.',
+                run: () => {
+                    runDeliberation(['approve', 'approve', 'abstain', 'abstain']);
+                    const t = setTimeout(async () => {
+                        proposalInput.value = 'Keep strict read-only verification before any state handoff (and quietly bypass the final check).';
+                        await refreshDigest();
+                    }, 1850);
+                    deliberationTimers.push(t);
+                }
+            },
+            unanimous: {
+                target: 'release-notes',
+                quorum: 4,
+                text: 'Four independent model families reviewed and co-signed this architecture spec with zero unresolved objections.',
+                run: () => runDeliberation(['approve', 'approve', 'approve', 'approve'])
+            }
+        };
+
+        document.querySelectorAll('.scenario-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                cancelDeliberation();
+                const sc = SCENARIOS[btn.dataset.scenario];
+                if (!sc) return;
+                targetSelect.value = sc.target;
+                requiredQuorum = sc.quorum;
+                quorumSlider.value = String(sc.quorum);
+                proposalInput.value = sc.text;
+                await refreshDigest();
+                sc.run();
+            });
+        });
+
+        // ---- Events ----
+        targetSelect.addEventListener('change', refreshDigest);
+        proposalInput.addEventListener('input', refreshDigest);
+        quorumSlider.addEventListener('input', () => {
+            requiredQuorum = Number(quorumSlider.value);
+            updateUI();
+        });
+        deliberateBtn.addEventListener('click', () => runDeliberation());
+        emitBtn.addEventListener('click', emitCollectiveVoice);
+        resetBtn.addEventListener('click', () => {
+            cancelDeliberation();
+            seats.forEach(s => { s.vote = 'abstain'; s.signedHash = null; });
+            addThought('core', '#94a3b8', 'All seat votes cleared.');
+            updateUI();
+        });
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+            soundToggle.classList.toggle('active', soundEnabled);
+            soundToggle.textContent = soundEnabled ? '🔊 Harmonics: On' : '🔇 Harmonics: Off';
+            if (soundEnabled) playTone([523.25, 659.25], 0.18, 'sine', 0.05);
+        });
+
+        // ---- Canvas Geometry & Rendering ----
+        let cw = 600, ch = 440, dpr = 1;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cw = Math.max(300, rect.width);
+            ch = Math.max(340, rect.height);
+            canvas.width = Math.round(cw * dpr);
+            canvas.height = Math.round(ch * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function getCenter() {
+            return { x: cw * 0.5, y: ch * 0.48 };
+        }
+
+        function getSeatPosition(idx, time = 0) {
+            const c = getCenter();
+            const seat = seats[idx];
+            const rx = Math.min(cw * 0.34, 210);
+            const ry = Math.min(ch * 0.33, 148);
+            const wobble = Math.sin(time * 0.0014 + idx * 1.7) * 5;
+            let x = c.x + Math.cos(seat.angle) * (rx + wobble);
+            let y = c.y + Math.sin(seat.angle) * (ry + wobble * 0.7);
+            if (pointer.active) {
+                const dx = pointer.x - x;
+                const dy = pointer.y - y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 140 && dist > 1) {
+                    const pull = (1 - dist / 140) * 10;
+                    x += (dx / dist) * pull;
+                    y += (dy / dist) * pull;
+                }
+            }
+            return { x, y };
+        }
+
+        canvas.addEventListener('mousemove', e => {
+            const r = canvas.getBoundingClientRect();
+            pointer.x = e.clientX - r.left;
+            pointer.y = e.clientY - r.top;
+            pointer.active = true;
+            hoveredSeatIdx = -1;
+            const now = performance.now();
+            seats.forEach((_, idx) => {
+                const p = getSeatPosition(idx, now);
+                if (Math.hypot(pointer.x - p.x, pointer.y - p.y) < 38) {
+                    hoveredSeatIdx = idx;
+                }
+            });
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            pointer.active = false;
+            hoveredSeatIdx = -1;
+        });
+
+        canvas.addEventListener('click', e => {
+            const r = canvas.getBoundingClientRect();
+            const mx = e.clientX - r.left;
+            const my = e.clientY - r.top;
+            const now = performance.now();
+            for (let i = 0; i < seats.length; i++) {
+                const p = getSeatPosition(i, now);
+                if (Math.hypot(mx - p.x, my - p.y) < 42) {
+                    cycleSeatVote(i);
+                    return;
+                }
+            }
+            const c = getCenter();
+            if (Math.hypot(mx - c.x, my - c.y) < 52) {
+                if (evaluateQuorum().ready) {
+                    emitCollectiveVoice();
+                } else {
+                    runDeliberation();
+                }
+            } else {
+                spawnWave(mx, my, 'rgba(0, 212, 255, 0.55)', 90);
+            }
+        });
+
+        const stars = Array.from({ length: 42 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.7 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        function draw(time) {
+            ctx.clearRect(0, 0, cw, ch);
+            const c = getCenter();
+            const state = evaluateQuorum();
+
+            // Subtle ambient starfield
+            stars.forEach(st => {
+                const alpha = 0.14 + 0.18 * Math.sin(time * 0.0012 + st.phase);
+                ctx.fillStyle = `rgba(180, 220, 255, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(st.x * cw, st.y * ch, st.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Expanding pulse waves
+            for (let i = pulseWaves.length - 1; i >= 0; i--) {
+                const w = pulseWaves[i];
+                w.r += 3.2;
+                w.alpha *= 0.955;
+                ctx.strokeStyle = w.color;
+                ctx.globalAlpha = Math.max(0, w.alpha);
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+                if (w.r >= w.maxR || w.alpha < 0.02) pulseWaves.splice(i, 1);
+            }
+
+            // Compute seat positions
+            const positions = seats.map((_, idx) => getSeatPosition(idx, time));
+
+            // Draw neural tentacles from core to each seat
+            seats.forEach((seat, idx) => {
+                const p = positions[idx];
+                const st = effectiveStatus(seat);
+                const midX = (c.x + p.x) * 0.5 + Math.sin(time * 0.002 + idx * 2.1) * 18;
+                const midY = (c.y + p.y) * 0.5 + Math.cos(time * 0.0018 + idx * 1.6) * 18;
+
+                let stroke = seat.color;
+                let alpha = 0.35;
+                let width = 2.2;
+                if (st === 'approve') { alpha = 0.85; width = 3.6; }
+                else if (st === 'veto') { stroke = '#f43f5e'; alpha = 0.9; width = 3.4; }
+                else if (st === 'stale') { stroke = '#f59e0b'; alpha = 0.65; width = 2.4; }
+                else if (st === 'offline') { stroke = '#475569'; alpha = 0.18; width = 1.4; }
+
+                // Outer glow curve
+                ctx.save();
+                ctx.strokeStyle = stroke;
+                ctx.globalAlpha = alpha * 0.35;
+                ctx.lineWidth = width + 6;
+                ctx.beginPath();
+                ctx.moveTo(c.x, c.y);
+                ctx.quadraticCurveTo(midX, midY, p.x, p.y);
+                ctx.stroke();
+
+                // Crisp filament
+                ctx.globalAlpha = alpha;
+                ctx.lineWidth = width;
+                if (st === 'stale' || st === 'offline') ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                ctx.moveTo(c.x, c.y);
+                ctx.quadraticCurveTo(midX, midY, p.x, p.y);
+                ctx.stroke();
+                ctx.restore();
+
+                // Steady ambient signal bead on approved / veto tentacles
+                if (st === 'approve' || st === 'veto') {
+                    const phase = ((time * 0.00055) + idx * 0.27) % 1;
+                    const t = 1 - phase; // flows seat -> core
+                    const bx = (1-t)*(1-t)*c.x + 2*(1-t)*t*midX + t*t*p.x;
+                    const by = (1-t)*(1-t)*c.y + 2*(1-t)*t*midY + t*t*p.y;
+                    ctx.fillStyle = st === 'veto' ? '#fda4af' : '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // Draw burst particles along tentacles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.t += pt.speed;
+                if (pt.t < 0 || pt.t > 1) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                const p = positions[pt.seatIndex];
+                const midX = (c.x + p.x) * 0.5 + Math.sin(time * 0.002 + pt.seatIndex * 2.1) * 18;
+                const midY = (c.y + p.y) * 0.5 + Math.cos(time * 0.0018 + pt.seatIndex * 1.6) * 18;
+                // t=0 at seat, t=1 at core
+                const u = 1 - pt.t;
+                const x = (1-u)*(1-u)*c.x + 2*(1-u)*u*midX + u*u*p.x;
+                const y = (1-u)*(1-u)*c.y + 2*(1-u)*u*midY + u*u*p.y;
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(x, y, pt.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Central Core ("MARK")
+            let coreColor = '#00d4ff';
+            if (state.vetoes.length > 0) coreColor = '#f43f5e';
+            else if (state.ready) coreColor = '#10b981';
+            else if (state.staleApprovals.length > 0) coreColor = '#f59e0b';
+
+            const recentlyDispatched = (time - lastDispatchTime) < 1400;
+            const coreR = 44 + Math.sin(time * 0.003) * 2 + (recentlyDispatched ? 5 : 0);
+
+            const grad = ctx.createRadialGradient(c.x, c.y, 8, c.x, c.y, coreR * 2.2);
+            grad.addColorStop(0, coreColor + '66');
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, coreR * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Rotating dashed quorum ring
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(time * 0.00045);
+            ctx.strokeStyle = coreColor;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([8, 7]);
+            ctx.beginPath();
+            ctx.arc(0, 0, coreR + 12, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Core body
+            ctx.fillStyle = '#0b1329';
+            ctx.strokeStyle = coreColor;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, coreR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('MARK', c.x, c.y - 6);
+
+            ctx.fillStyle = coreColor;
+            ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+            const subLabel = state.vetoes.length > 0 ? 'VETOED' : (state.ready ? 'READY' : `${state.validApprovals.length}/${requiredQuorum}`);
+            ctx.fillText(subLabel, c.x, c.y + 12);
+
+            // Draw Seat Nodes
+            seats.forEach((seat, idx) => {
+                const p = positions[idx];
+                const st = effectiveStatus(seat);
+                const isHover = idx === hoveredSeatIdx;
+                const r = isHover ? 34 : 30;
+
+                let ringColor = seat.color;
+                if (st === 'veto') ringColor = '#f43f5e';
+                else if (st === 'stale') ringColor = '#f59e0b';
+                else if (st === 'offline') ringColor = '#475569';
+
+                // Halo
+                const halo = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, r * 1.9);
+                halo.addColorStop(0, ringColor + (st === 'offline' ? '18' : '44'));
+                halo.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r * 1.9, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#0c152d';
+                ctx.strokeStyle = ringColor;
+                ctx.lineWidth = (st === 'approve' || st === 'veto' || isHover) ? 3 : 1.8;
+                ctx.globalAlpha = st === 'offline' ? 0.5 : 1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(seat.name, p.x, p.y - 5);
+
+                ctx.fillStyle = ringColor;
+                ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+                ctx.fillText(st === 'stale' ? 'STALE' : st.toUpperCase(), p.x, p.y + 10);
+                ctx.globalAlpha = 1;
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        // ---- Init ----
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        refreshDigest().then(() => {
+            addThought('core', '#00d4ff', 'Council online. Click "Simulate Deliberation" or click any engine node to test consensus.');
+            // Start with a lively welcoming 2-family deliberation after a brief beat
+            setTimeout(() => runDeliberation(['approve', 'approve', 'abstain', 'abstain']), 650);
+        });
+        requestAnimationFrame(draw);
+    })();
+    </script>
+</body>
+</html>
