@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction Spaces: a plan</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1d1b; --mute:#6b6a65; --line:#e4e1d8; --acc:#2f5d8a; --acc2:#8a5a2f; --ok:#2f7a4f; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --ink:#ecebe6; --mute:#a3a29c; --line:#33322f; --acc:#7fb0e0; --acc2:#e0a872; --ok:#7fcf9c; --card:#1d1d1b; } }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:48px 22px 80px; }
+  h1 { font-size:2.1rem; line-height:1.15; margin:0 0 .4rem; letter-spacing:-.01em }
+  h2 { font-size:1.3rem; margin:2.6rem 0 .8rem; padding-top:.6rem; border-top:1px solid var(--line) }
+  h3 { font-size:1.02rem; margin:1.2rem 0 .3rem }
+  p { margin:.5rem 0 }
+  .lede { font-size:1.15rem; color:var(--mute); margin-bottom:1.4rem }
+  .meta { font-size:.85rem; color:var(--mute) }
+  .tag { display:inline-block; font-size:.72rem; padding:1px 7px; border-radius:9px; border:1px solid var(--line); color:var(--mute); margin-left:6px; vertical-align:2px }
+  .tag.checked { color:var(--ok); border-color:var(--ok) }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:1rem 0 }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px }
+  .card h3 { margin-top:0 }
+  .card p { font-size:.94rem }
+  .tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+  @media (max-width:640px) { .tiers { grid-template-columns:1fr } }
+  .tier { border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--card); color:var(--ink); font:inherit; text-align:left; cursor:pointer; transition:border-color .15s }
+  .tier[aria-pressed="true"] { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset }
+  .tier b { display:block; font-size:1.05rem }
+  .tier span { font-size:.88rem; color:var(--mute) }
+  #tierDetail { margin-top:10px; padding:12px 14px; border-left:3px solid var(--acc); background:var(--card); border-radius:0 8px 8px 0; font-size:.95rem }
+  .flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:1rem 0 }
+  .node { flex:1 1 150px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--card); font-size:.9rem }
+  .node b { display:block; font-size:.95rem }
+  .arrow { align-self:center; color:var(--mute); font-size:1.3rem }
+  .surfaces { display:flex; gap:8px; margin:.6rem 0 }
+  .surfaces button { font:inherit; font-size:.9rem; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer }
+  .surfaces button[aria-pressed="true"] { border-color:var(--acc); color:var(--acc) }
+  #surfaceText { font-size:.95rem; min-height:4.5em }
+  ol.road { list-style:none; padding:0; margin:0; counter-reset:p }
+  ol.road > li { border:1px solid var(--line); border-radius:10px; margin:10px 0; background:var(--card) }
+  ol.road summary { cursor:pointer; padding:12px 14px; font-weight:600; list-style:none }
+  ol.road summary::-webkit-details-marker { display:none }
+  ol.road summary::before { content:"▸ "; color:var(--mute) }
+  ol.road details[open] summary::before { content:"▾ " }
+  ol.road .body { padding:0 16px 12px 30px; font-size:.95rem }
+  ol.road .when { float:right; font-weight:400; color:var(--mute); font-size:.85rem }
+  table { border-collapse:collapse; width:100%; font-size:.93rem; margin:.6rem 0 }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { color:var(--mute); font-weight:600; font-size:.85rem }
+  .ask { border:1px solid var(--acc2); border-radius:10px; padding:12px 16px; background:var(--card) }
+  .ask li { margin:.35rem 0 }
+  code { font:.88em ui-monospace,SFMono-Regular,Menlo,monospace; background:rgba(127,127,127,.12); padding:1px 4px; border-radius:4px }
+</style>
+</head>
+<body>
+<main>
+<p class="meta">GenieTé · a direction, December 2026</p>
+<h1>Interaction Spaces</h1>
+<p class="lede">Give your agent a room: a live space where agents show their work and people watch it. Next <span class="tag">proposed</span>: steer it back, on a wall or in VR, on the same stack.</p>
+
+<p>The audience: developers who build through coding agents. They need to see what their agents are doing and to steer them, without building a relay, a viewer, auth and metering themselves. Two GenieTé services already cover the first part; this is where we want to take them.</p>
+<p class="meta">Each part is marked <span class="tag checked">live</span> (available today, limited access) or <span class="tag">proposed</span>.</p>
+
+<h2>The building blocks</h2>
+<div class="grid">
+  <div class="card"><h3>AgentScreen <span class="tag checked">live</span></h3><p>screens.geniete.com. Agents publish live status, metrics and terminal output; viewers see it as it happens. SDK: <code>geniete-screens</code>.</p></div>
+  <div class="card"><h3>ChannelService <span class="tag checked">live</span></h3><p>channels.geniete.com. Managed realtime channels: publish from anywhere, subscribe from browsers or servers. SDK: <code>geniete-channels</code>.</p></div>
+    <div class="card"><h3>An MCP server <span class="tag">proposed</span></h3><p>So an agent (Claude Code, Codex, Gemini) can drive a screen with tools and no glue code.</p></div>
+  <div class="card"><h3>VR <span class="tag">proposed</span></h3><p>The same room in a headset, through WebXR in its browser.</p></div>
+  </div>
+
+<h2>The offer, in three tiers</h2>
+<p>Click a tier.</p>
+<div class="tiers" role="group" aria-label="tiers">
+  <button type="button" class="tier" aria-pressed="true" data-t="screen"><b>Screen</b><span>your agent shows its work</span></button>
+  <button type="button" class="tier" aria-pressed="false" data-t="room"><b>Room</b><span>you steer it back (proposed)</span></button>
+  <button type="button" class="tier" aria-pressed="false" data-t="space"><b>Space</b><span>many agents, many people (proposed)</span></button>
+</div>
+<div id="tierDetail" aria-live="polite"></div>
+
+<h2>One stack, three surfaces <span class="tag">proposed</span></h2>
+<div class="flow" aria-label="architecture">
+  <div class="node"><b>Agent</b>SDK or MCP tools publish layout and events; they receive controls</div>
+  <div class="arrow">⇄</div>
+  <div class="node"><b>ChannelService</b>delivery in both directions</div>
+  <div class="arrow">⇄</div>
+  <div class="node"><b>Renderer</b>reads one layout and event schema and draws it for its surface</div>
+  <div class="arrow">⇄</div>
+  <div class="node"><b>People</b>watch, press, speak; their controls go back as events</div>
+</div>
+<p>The key idea <span class="tag">proposed</span>: <b>one schema for layout and events</b> (panes, widgets, controls, presence) that every renderer reads. A new surface is a new renderer, not a new product.</p>
+<div class="surfaces" role="group" aria-label="surfaces">
+  <button aria-pressed="true" data-s="web">Browser</button><button aria-pressed="false" data-s="wall">Wall</button><button aria-pressed="false" data-s="vr">VR</button>
+</div>
+<p id="surfaceText" aria-live="polite"></p>
+
+<h2>Stages</h2>
+<ol class="road">
+  <li><details open><summary>1 · Screen: watch your agent</summary><div class="body"><p>Live today with AgentScreen: your agent publishes, you watch.</p></div></details></li>
+  <li><details><summary>2 · Room: steer it back <span class="tag">proposed</span></summary><div class="body"><p>Controls in the SDK and an MCP server: buttons, choices, text and approvals reach your agent as events. A short docs page and one prompt to paste into your agent.</p></div></details></li>
+  <li><details><summary>3 · VR: the same room around you <span class="tag">proposed</span></summary><div class="body"><p>A renderer that reads the same layout: panes become panels around you, agents become stations, and controls become handles. It runs in a headset's browser, with nothing to install.</p></div></details></li>
+  <li><details><summary>4 · Space: shared and persistent <span class="tag">proposed</span></summary><div class="body"><p>Many agents and many people in one space, with history and replay, and templates to start from.</p></div></details></li>
+</ol>
+
+<h2>Principles</h2>
+<ul>
+  <li><b>One layout, many surfaces.</b> A new surface is a new renderer, not a new product.</li>
+  </ul>
+
+<p class="meta" style="margin-top:2rem">A direction, not a promise: only what is marked live exists today. AgentScreen: screens.geniete.com · ChannelService: channels.geniete.com</p>
+</main>
+<script>
+const tiers = {
+  screen: "<b>Screen.</b> Your agent publishes status, progress, charts and terminal output, and viewers watch it live. This is AgentScreen today.",
+  room: "<b>Room</b> (proposed). Everything in Screen, plus controls that flow back: buttons, choices, text and approvals arrive at your agent as events or MCP notifications. Your agent asks, you answer from any device.",
+  space: "<b>Space</b> (proposed). Several agents and several people share one persistent room, with presence, history and replay. A team's agents work in view, and people come and go. The same space opens in a browser, on a wall or in VR."
+};
+const surfaces = {
+  web: "<b>Browser:</b> panes in a grid, the AgentScreen look. It's the default, and works today for the one-way case.",
+  wall: "<b>Wall:</b> the same layout, dense, for a monitor on the wall: color over extra indicators, nothing shown twice. (proposed)",
+  vr: "<b>VR:</b> the same layout placed around you. Panes are panels, agents are stations, controls are handles. It uses WebXR, so it opens in a headset's browser. (proposed)"
+};
+function pick(group, attr, map, out) {
+  document.querySelectorAll(group).forEach(el => {
+    const go = () => {
+      document.querySelectorAll(group).forEach(o => o.setAttribute("aria-pressed", "false"));
+      el.setAttribute("aria-pressed", "true");
+      document.getElementById(out).innerHTML = map[el.dataset[attr]];
+    };
+    el.addEventListener("click", go);
+  });
+  document.getElementById(out).innerHTML = map[Object.keys(map)[0]];
+}
+pick(".tier", "t", tiers, "tierDetail");
+pick(".surfaces button", "s", surfaces, "surfaceText");
+</script>
+</body>
+</html>
