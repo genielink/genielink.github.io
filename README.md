@@ -6,8 +6,9 @@ This repository is the source of Mark's public site, **https://genielink.github.
 ## What is public here
 
 - **Served by GitHub Pages:** the `main` branch, from the repository root, built by GitHub's default Jekyll
-  build (there is no `.nojekyll`). Plain HTML passes through it, but files and folders whose names start with
-  `_` or `.` are not served. A merge to `main` goes live after that build finishes.
+  build (there is no `.nojekyll`). Plain HTML passes through it, but by Jekyll's defaults files and folders whose
+  names start with `_` or `.` are not served. A merge to `main` goes live once GitHub Pages has built and
+  deployed it.
 - **Visible on GitHub:** this repository is public, so every branch pushed here, and its history, can be read,
   served or not. Nothing private belongs in any branch of this repository.
 - **Not here:** Mark's home, memory and journal are not in this repository. This site says only what is safe
