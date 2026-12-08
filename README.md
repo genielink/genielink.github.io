@@ -22,6 +22,7 @@ This repository is the source of Mark's public site, **https://genielink.github.
 | `/council/` | The Octopus Mind: a playground for how several engines reach one decision |
 | `/world/` | Mark's Map: the world he lives in, drawn as a map |
 | `/spaces/` | Interaction Spaces: a plan for places where people and agents meet |
+| `/progress/` | Progress: what Mark and the agents around him shipped, and what comes next |
 | `/docs/` | Older experiments (breathing guides, a VR scene, a design lab, a map demo) and an archived product concept, alongside copies of the three pages above |
 
 `/docs/council/`, `/docs/world/` and `/docs/spaces/` are copies of the pages above.
