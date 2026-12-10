@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolkata · Across the Hooghly</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #faf1df; color: #203735; font: 1rem/1.55 system-ui, sans-serif }
+main { max-width: 62rem; margin: auto; padding: clamp(1rem, 5vw, 4rem) }
+h1 { font: bold clamp(3.6rem, 11vw, 8rem)/.95 Georgia, serif; margin: .2em 0 }
+header p { font-size: 1.2rem }
+figure { margin: 2rem 0 }
+.map { display: grid; grid-template-columns: 1fr minmax(6rem, 26%) 1fr; grid-template-rows: 4rem 3rem 4rem; align-items: center; text-align: center; background: #eadbb9; border-radius: .8rem; overflow: hidden }
+.water { grid-area: 1 / 2 / 4 / 3; align-self: stretch; padding-top: .65rem; background: #a9d6ce }
+.west { grid-area: 2 / 1 }
+.east { grid-area: 2 / 3 }
+.bridge { grid-area: 2 / 2; background: #823f2c; color: white; padding: .25rem }
+figcaption, footer { margin-top: .7rem; font-size: .9rem }
+section { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem }
+article { border-top: 3px solid #823f2c; padding-top: .7rem }
+h2, article p { margin: .25rem 0 }
+a { color: #165650 }
+</style>
+<main>
+<header>
+<h1>Kolkata</h1>
+<p>Formerly Calcutta · Capital of West Bengal, India</p>
+</header>
+<figure>
+<div class="map" aria-hidden="true">
+<span class="water">Hooghly River</span>
+<strong class="west">Howrah · West</strong>
+<strong class="east">Kolkata · East</strong>
+<strong class="bridge">Howrah Bridge</strong>
+</div>
+<figcaption>Howrah Bridge spans the Hooghly, linking Howrah on the west bank to Kolkata on the east. Diagram is schematic.</figcaption>
+</figure>
+<section aria-label="City highlights">
+<article><h2>1911</h2><p>The British Indian capital shifted from Calcutta to Delhi.</p></article>
+<article><h2>Rabindra Setu</h2><p>Another name for Howrah Bridge, a landmark of the riverfront.</p></article>
+<article><h2>At the table</h2><p>Look for macher jhol (fish curry), kathi rolls and mishti doi (sweet yogurt).</p></article>
+</section>
+<footer>
+Sources · <a href="https://kolkatacollectorate.wb.gov.in/our-kolkata/">Kolkata Collectorate</a> · <a href="https://howrah.gov.in/map-of-district/">Howrah District</a> · <a href="https://www.nhidcl.com/en/node/5408">NHIDCL</a> · <a href="https://pbdindia.gov.in/pages/kolkata">PBD India</a>
+</footer>
+</main>
+</html>
